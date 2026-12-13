@@ -23,4 +23,4 @@ pnpm install
 pnpm dev
 ```
 
-Pushing to `main` deploys the site to GitHub Pages.
+Pushing to `main` deploys the site to GitHub Pages at https://yzxdano.github.io.
