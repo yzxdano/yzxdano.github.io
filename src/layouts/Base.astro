@@ -1,0 +1,95 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title } = Astro.props;
+const siteTitle = 'yzxdano';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · ${siteTitle}` : siteTitle}</title>
+    <meta name="description" content="Daily journal on becoming a smart contract security analyst." />
+    <link rel="alternate" type="application/rss+xml" title={siteTitle} href={`${base}/rss.xml`} />
+  </head>
+  <body>
+    <header>
+      <a href={`${base}/`}>yzxdano</a>
+      <a href={`${base}/rss.xml`}>rss</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --fg: #222;
+    --muted: #777;
+    --bg: #fdfdfc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg: #ddd;
+      --muted: #888;
+      --bg: #141414;
+    }
+  }
+  body {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+    font: 17px/1.65 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+  a {
+    color: inherit;
+  }
+  h1 {
+    font-size: 1.25rem;
+    margin: 0 0 0.25rem;
+  }
+  h2,
+  h3 {
+    font-size: 1rem;
+  }
+  pre {
+    overflow-x: auto;
+    padding: 1rem;
+    font-size: 0.85rem;
+  }
+  code {
+    font-size: 0.9em;
+  }
+  img {
+    max-width: 100%;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  ul.posts {
+    list-style: none;
+    padding: 0;
+  }
+  ul.posts li {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
+  ul.posts time {
+    flex-shrink: 0;
+  }
+</style>
